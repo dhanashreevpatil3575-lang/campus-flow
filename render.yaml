@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: campusflow
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: anita.rao@campusflow.edu
+      - key: ADMIN_PASSWORD
+        value: admin123
+      - key: GEMINI_API_KEY
+        sync: false
