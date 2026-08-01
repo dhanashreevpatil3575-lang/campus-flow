@@ -1,0 +1,30 @@
+{
+  "name": "campusflow",
+  "version": "1.0.0",
+  "description": "Smart Campus Administration with RBAC, Admin Approval Workflow, and AI Chatbot",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "test": "node test/test_app.js"
+  },
+  "keywords": [
+    "campusflow",
+    "express",
+    "sqlite",
+    "rbac",
+    "ai-chatbot"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "jsonwebtoken": "^9.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}

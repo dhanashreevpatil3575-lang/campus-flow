@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFlow | Smart Campus Administration</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<!-- =====================================================
+     LOGIN & REGISTER SCREEN
+===================================================== -->
+<section id="loginScreen" class="login-screen">
+    <div class="login-container">
+
+        <!-- LEFT BRAND SECTION -->
+        <div class="login-brand-section">
+            <div class="brand-header">
+                <div class="brand-logo">C</div>
+                <div>
+                    <h2>CampusFlow</h2>
+                    <span>Smart Campus Administration</span>
+                </div>
+            </div>
+
+            <div class="brand-content">
+                <span class="eyebrow">ADMINISTRATIVE INTELLIGENCE</span>
+                <h1>
+                    Simplifying every
+                    <span>administrative journey.</span>
+                </h1>
+                <p>
+                    A unified platform for students, teachers, and administrators to manage
+                    document requests, approvals, and campus workflows efficiently.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <span>Transparent approval workflows</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i data-lucide="bot"></i>
+                        </div>
+                        <span>AI-Powered Administrative Chatbot</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i data-lucide="bar-chart-3"></i>
+                        </div>
+                        <span>Administrative bottleneck insights</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT AUTH FORM SECTION -->
+        <div class="login-form-section">
+            <div class="login-card">
+
+                <div class="auth-tabs">
+                    <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+                    <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                </div>
+
+                <!-- SIGN IN FORM -->
+                <div id="loginFormContainer">
+                    <span class="eyebrow">SIGN IN</span>
+                    <h2>Welcome to CampusFlow</h2>
+                    <p class="login-subtitle">Sign in to your CampusFlow account.</p>
+
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" placeholder="you@campusflow.edu" autocomplete="username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+                        </div>
+
+                        <div id="loginError" class="login-error hidden"></div>
+
+                        <button type="submit" class="primary-button full-width">
+                            <i data-lucide="log-in"></i> Sign In
+                        </button>
+                    </form>
+                </div>
+
+                <!-- REGISTER FORM -->
+                <div id="registerFormContainer" class="hidden">
+                    <span class="eyebrow">ACCOUNT REGISTRATION</span>
+                    <h2>Apply for an Account</h2>
+                    <p class="login-subtitle">New registrations will be created as Pending and require Admin review & approval.</p>
+
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="regName" placeholder="e.g. Ananya Roy" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="regEmail" placeholder="ananya.roy@campusflow.edu" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" placeholder="Create a secure password" required minlength="6">
+                        </div>
+
+                        <div id="regError" class="login-error hidden"></div>
+                        <div id="regSuccess" class="login-success hidden"></div>
+
+                        <button type="submit" class="primary-button full-width">
+                            <i data-lucide="user-plus"></i> Submit Registration
+                        </button>
+                    </form>
+                </div>
+
+                <div class="demo-notice">
+                    <i data-lucide="info"></i>
+                    <span>
+                        System Accounts &middot;
+                        anita.rao@campusflow.edu (Admin)
+                        &middot;
+                        arjun.mehta@campusflow.edu (Teacher)
+                        &middot;
+                        rahul.sharma@campusflow.edu (Student)
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- =====================================================
+     PENDING / REJECTED / SUSPENDED APPROVAL SCREEN
+===================================================== -->
+<section id="pendingScreen" class="pending-screen hidden">
+    <div class="pending-card">
+        <div id="pendingIcon" class="pending-icon">
+            <i data-lucide="clock" id="pendingStatusIcon"></i>
+        </div>
+        <h2 id="pendingTitle">Registration Pending Approval</h2>
+        <p id="pendingMessage">
+            Your registration application has been submitted successfully and is currently awaiting Admin review and approval. 
+            An administrator will assign your role (Student or Teacher) upon approval.
+        </p>
+        <button class="primary-button full-width" onclick="logout()">
+            <i data-lucide="log-out"></i> Sign Out
+        </button>
+    </div>
+</section>
+
+<!-- =====================================================
+     MAIN APPLICATION
+===================================================== -->
+<div id="app" class="app hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">C</div>
+            <div>
+                <h2>CampusFlow</h2>
+                <span>Smart Administration</span>
+            </div>
+        </div>
+
+        <nav id="sidebarNavigation" class="sidebar-navigation"></nav>
+
+        <div class="sidebar-bottom">
+            <button class="sidebar-link" onclick="navigateTo('settings')">
+                <i data-lucide="settings"></i> <span>Settings</span>
+            </button>
+
+            <button class="sidebar-link logout-link" onclick="logout()">
+                <i data-lucide="log-out"></i> <span>Sign Out</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="search-container">
+                <i data-lucide="search"></i>
+                <input type="text" id="searchInput" placeholder="Search requests..." oninput="handleSearch(this.value)">
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-button" onclick="navigateTo('notifications')">
+                    <i data-lucide="bell"></i>
+                    <span id="notificationCount" class="notification-count">0</span>
+                </button>
+
+                <div class="user-profile">
+                    <div id="userAvatar" class="user-avatar">RS</div>
+                    <div class="user-details">
+                        <strong id="userName">Rahul Sharma</strong>
+                        <span id="userRole">Student</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DYNAMIC PAGE CONTENT -->
+        <div id="pageContent" class="page-content"></div>
+    </main>
+</div>
+
+<!-- =====================================================
+     FLOATING AI CHATBOT WIDGET
+===================================================== -->
+<button id="chatbotLauncher" class="chatbot-launcher hidden" onclick="toggleChatbot()" title="CampusFlow AI Assistant">
+    <i data-lucide="message-square"></i>
+</button>
+
+<div id="chatbotPanel" class="chatbot-panel hidden">
+    <div class="chatbot-header">
+        <div class="chatbot-header-info">
+            <div class="chatbot-avatar">
+                <i data-lucide="bot"></i>
+            </div>
+            <div>
+                <h3>CampusFlow AI</h3>
+                <p>Campus Assistant & FAQs</p>
+            </div>
+        </div>
+        <button class="chatbot-close" onclick="toggleChatbot()">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <div id="chatbotBody" class="chatbot-body">
+        <div class="chat-msg bot">
+            <div class="chat-bubble">
+                Hello! I am your CampusFlow AI Assistant. How can I help you with document requests or campus administrative procedures today?
+            </div>
+            <span class="chat-time">Just now</span>
+        </div>
+    </div>
+
+    <div class="chatbot-footer">
+        <form onsubmit="handleSendChatMessage(event)">
+            <div class="chatbot-input-container">
+                <input type="text" id="chatbotInput" placeholder="Ask a question..." autocomplete="off">
+                <button type="submit" id="chatbotSendBtn" class="chatbot-send">
+                    <i data-lucide="send"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- =====================================================
+     MODALS
+===================================================== -->
+
+<!-- REQUEST DETAILS MODAL -->
+<div id="requestModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">REQUEST DETAILS</span>
+                <h2 id="modalRequestTitle">Document Request</h2>
+            </div>
+            <button class="close-button" onclick="closeModal()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div id="modalRequestContent" class="modal-content"></div>
+    </div>
+</div>
+
+<!-- NEW DOCUMENT REQUEST MODAL -->
+<div id="newRequestModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">NEW REQUEST</span>
+                <h2>Submit a Document Request</h2>
+            </div>
+            <button class="close-button" onclick="closeNewRequestModal()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="newRequestForm" onsubmit="submitNewRequest(event)">
+            <div class="form-group">
+                <label>Document Type</label>
+                <select id="requestType" required>
+                    <option value="">Select document type</option>
+                    <option value="No Objection Certificate">No Objection Certificate</option>
+                    <option value="Bonafide Certificate">Bonafide Certificate</option>
+                    <option value="Document Verification">Document Verification</option>
+                    <option value="Transcript Request">Transcript Request</option>
+                    <option value="Character Certificate">Character Certificate</option>
+                    <option value="Migration Certificate">Migration Certificate</option>
+                    <option value="Transfer Certificate">Transfer Certificate</option>
+                    <option value="Other Document">Other Document</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Purpose</label>
+                    <input type="text" id="requestPurpose" placeholder="e.g. Internship, Higher Studies" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Organization / Institution</label>
+                    <input type="text" id="requestOrganization" placeholder="Enter organization name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="requestDescription" placeholder="Briefly describe why you need this document..." required></textarea>
+            </div>
+
+            <button type="submit" class="primary-button full-width">
+                <i data-lucide="send"></i> Submit Request
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- TEACHER ACTION MODAL -->
+<div id="actionModal" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">OFFICER ACTION</span>
+                <h2>Process Request</h2>
+            </div>
+            <button class="close-button" onclick="closeActionModal()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <div id="actionRequestInfo" class="action-request-info"></div>
+
+        <div class="form-group">
+            <label>Action</label>
+            <select id="actionType">
+                <option value="Approved">Approve Request</option>
+                <option value="Rejected">Reject Request</option>
+                <option value="Changes Requested">Request Changes</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Comment</label>
+            <textarea id="actionComment" placeholder="Add a comment for the student..."></textarea>
+        </div>
+
+        <button class="primary-button full-width" onclick="processRequest()">
+            <i data-lucide="check-circle"></i> Submit Decision
+        </button>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/app.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>
